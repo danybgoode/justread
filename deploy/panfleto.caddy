@@ -5,10 +5,19 @@
 # Name every host: a catch-all address serves panfleto's certificate for every other tenant's hosts.
 # Certificates are Let's Encrypt, issued by edge-caddy and kept in /data/edge/caddy.
 
-# Landing page + registration/MCP API routes.
+# panfleto.win: the product moved to panfleto.com.mx on 2026-12-01 (sign-up and sign-in live there). People
+# get a permanent redirect; machines keep working: the MCP server (/api/mcp, clients send POSTs and tokens a
+# redirect would drop), the accounts endpoint panfleto.com.mx calls (/api/accounts/session), the legacy
+# /api/register, and the mascot image that welcome emails already sent link to.
 panfleto.win, www.panfleto.win {
 	encode zstd gzip
-	reverse_proxy panfleto-landing:3000
+	@machines path /api/* /panflo.png
+	handle @machines {
+		reverse_proxy panfleto-landing:3000
+	}
+	handle {
+		redir https://panfleto.com.mx{uri} permanent
+	}
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options "nosniff"
