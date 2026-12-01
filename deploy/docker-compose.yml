@@ -134,6 +134,10 @@ services:
       MINIFLUX_API_URL: http://miniflux:8080/v1
       MINIFLUX_ADMIN_USERNAME: ${ADMIN_USERNAME:?}
       MINIFLUX_ADMIN_PASSWORD: ${ADMIN_PASSWORD:?}
+      # One account across panfleto.com.mx and the reader (/api/accounts/session). The connector key is shared
+      # with the editorial app on Vercel; unset, the endpoint answers 401 to everyone.
+      ACCOUNTS_CONNECTOR_KEY: ${ACCOUNTS_CONNECTOR_KEY:-}
+      ACCOUNTS_DATABASE_URL: postgres://miniflux:${POSTGRES_PASSWORD}@postgres/miniflux?sslmode=disable
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_REPORTS_BOT_TOKEN:-${TELEGRAM_BOT_TOKEN:-}}
       PANFLETO_TELEGRAM_CHAT_ID: ${TELEGRAM_REPORTS_CHAT_ID:-${PANFLETO_TELEGRAM_CHAT_ID:-}}
