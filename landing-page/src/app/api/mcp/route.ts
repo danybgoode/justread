@@ -769,15 +769,15 @@ export async function GET(req: NextRequest) {
     status: auth.token ? "token_provided" : "no_token",
     usage: {
       recommended: {
-        url: "https://panfleto.win/api/mcp",
+        url: "https://panfleto.com.mx/mcp",
         header: "Authorization: Bearer YOUR_PANFLETO_MCP_TOKEN",
         note: "Supported by Cursor and Continue. Keeps the credential out of proxy logs, browser history and referrer headers.",
       },
       also_supported: {
-        url: "https://panfleto.win/api/mcp?token=YOUR_PANFLETO_MCP_TOKEN",
+        url: "https://panfleto.com.mx/mcp?token=YOUR_PANFLETO_MCP_TOKEN",
         note: "Still fully supported, with no removal date - it is the form claude.ai custom connectors can use today. If both are sent, the header wins.",
       },
-      how_to_get_token: "Visit https://app.panfleto.com.mx/integrations",
+      how_to_get_token: "Visit https://panfleto.com.mx/conectar",
       compatible_clients: ["Claude.ai", "Claude Code", "Cursor", "Continue", "any MCP-compatible client"],
     },
     tools: TOOLS.map((t) => ({ name: t.name, description: t.description })),

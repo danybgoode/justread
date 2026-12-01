@@ -164,7 +164,7 @@ export async function sendWelcomeEmail(email: string): Promise<void> {
     const mailRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${resendApiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: EMAIL_FROM, to: [email], subject: "Welcome to Panfleto! 📰", html: WELCOME_HTML }),
+      body: JSON.stringify({ from: EMAIL_FROM, to: [email], subject: "Bienvenida a Panfleto 📰", html: WELCOME_HTML }),
       signal: AbortSignal.timeout(NOTIFY_TIMEOUT_MS),
     });
     // An unverified domain is a 403 and a bad payload a 422, neither of which rejects.
@@ -193,32 +193,26 @@ export async function welcomeNewReader(
   }
 }
 
+// Spanish first (Panfleto consolidation). Links go to panfleto.com.mx; the sender stays on panfleto.win,
+// the domain this Resend key is known to send from.
 const WELCOME_HTML = `
-                <div style="font-family: sans-serif; max-w-xl; margin: 0 auto; color: #333;">
-                <img src="https://panfleto.win/panflo.png" alt="Panflo Mascot" style="width: 120px; height: auto; margin-bottom: 20px; display: block;" />
-                <h1 style="color: #111;">Welcome to Panfleto! 🎉</h1>
-                <p>Hello there,</p>
-                <p>Thank you for signing up! Your account is ready, and we've pre-loaded some starter feeds to get you going.</p>
-                <p>You can check out your new feeds right away at: <a href="https://app.panfleto.com.mx/feeds" style="color: #3b82f6; text-decoration: none; font-weight: bold;">app.panfleto.com.mx/feeds</a></p>
-                <br/>
-                <p>Panfleto is built differently. Here, you get to enjoy your reading <strong>100% free of ads, tracking, and manipulative algorithms</strong>. Just pure, chronological feeds.</p>
-                
-                <div style="background-color: #f9f9f9; padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid #eaeaea;">
-                  <h3 style="margin-top: 0;">⚡ Quick Cheat Sheet</h3>
-                  <ul style="margin-bottom: 0; padding-left: 20px; line-height: 1.6;">
-                    <li><strong>Spacebar:</strong> Scroll down (and to next article)</li>
-                    <li><strong>Enter / o:</strong> Open focused article</li>
-                    <li><strong>m:</strong> Toggle read/unread</li>
-                    <li><strong>v:</strong> Open original site</li>
-                    <li><strong>? :</strong> View all shortcuts!</li>
-                  </ul>
-                </div>
-                
-                <p><strong>A quick favor:</strong></p>
-                <p>Panfleto is run entirely out of pocket by a single developer. If you enjoy the distraction-free experience, please consider chipping in to keep the servers running and the project ad-free.</p>
-                <p>You can find the "Save Panflo" options at the bottom of any article or simply via our <a href="https://buymeacoffee.com/savepanflo" style="color: #BD5FFF; font-weight: bold; text-decoration: none;">Buy Me A Coffee</a>.</p>
-                <br/>
-                <p>Happy reading!</p>
-                <p><em>— Panflo</em></p>
-              </div>
-            `;
+<div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto; color: #171513;">
+  <img src="https://panfleto.win/panflo.png" alt="Panflo" style="width: 96px; height: auto; margin-bottom: 16px; display: block;" />
+  <h1 style="font-size: 26px; margin: 0 0 12px;">Bienvenida a Panfleto</h1>
+  <p>Tu cuenta está lista. Con ella tienes dos formas de leer, las mismas fuentes:</p>
+  <ul style="line-height: 1.6; padding-left: 20px;">
+    <li><strong>Tu portada</strong>, armada como periódico: arriba lo que publicaron varios de tus medios.
+      <a href="https://panfleto.com.mx/" style="color: #7b1e2b;">panfleto.com.mx</a></li>
+    <li><strong>Tu lector</strong>, todo en orden y sin algoritmo, con atajos de teclado.
+      <a href="https://app.panfleto.com.mx/unread" style="color: #7b1e2b;">app.panfleto.com.mx</a></li>
+  </ul>
+  <p>Sin anuncios, sin rastreo y sin algoritmos que decidan por ti.</p>
+  <p>¿Usas Claude, Cursor u otro asistente? <a href="https://panfleto.com.mx/conectar" style="color: #7b1e2b;">Conecta tus fuentes</a> y pregúntale por las noticias de hoy.</p>
+  <div style="background: #f4f0ea; padding: 14px 16px; margin: 20px 0; font-family: Arial, sans-serif; font-size: 14px;">
+    <strong>Atajos del lector:</strong> espacio para avanzar · <strong>o</strong> abre · <strong>m</strong> leído/no leído · <strong>v</strong> sitio original · <strong>?</strong> todos los atajos
+  </div>
+  <p style="font-size: 14px;">Panfleto lo mantiene una sola persona, de su bolsillo. Si te sirve, puedes
+    <a href="https://buymeacoffee.com/savepanflo" style="color: #7b1e2b;">invitarle un café</a>.</p>
+  <p>Buena lectura,<br/><em>— Panflo</em></p>
+</div>
+`;

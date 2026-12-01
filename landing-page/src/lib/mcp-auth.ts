@@ -97,7 +97,7 @@ export function bothFormsLogLine(userAgent: string | null): string {
  */
 export const AUTH_ERROR_MESSAGE =
   "Unauthorized. Send your panfleto MCP token as an Authorization: Bearer header (recommended), " +
-  "or as a ?token= query parameter. Get or rotate your token at https://app.panfleto.com.mx/integrations";
+  "or as a ?token= query parameter. Get your token at https://panfleto.com.mx/conectar (rotate it at https://app.panfleto.com.mx/integrations)";
 
 /**
  * JSON-RPC error codes.
