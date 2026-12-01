@@ -97,7 +97,7 @@ export function bothFormsLogLine(userAgent: string | null): string {
  */
 export const AUTH_ERROR_MESSAGE =
   "Unauthorized. Send your panfleto MCP token as an Authorization: Bearer header (recommended), " +
-  "or as a ?token= query parameter. Get or rotate your token at https://app.panfleto.win/integrations";
+  "or as a ?token= query parameter. Get or rotate your token at https://app.panfleto.com.mx/integrations";
 
 /**
  * JSON-RPC error codes.
@@ -116,4 +116,4 @@ export const JSONRPC_UPSTREAM_UNAVAILABLE = -32002;
  */
 export const READER_UNAVAILABLE_MESSAGE =
   "panfleto's reader could not be reached to verify your token. This is not a problem with your " +
-  "token - do not rotate it. Try again shortly; if it persists, check https://app.panfleto.win/healthcheck";
+  "token - do not rotate it. Try again shortly; if it persists, check https://app.panfleto.com.mx/healthcheck";

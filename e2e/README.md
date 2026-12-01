@@ -26,7 +26,7 @@ to point the harness at, so:
     building it, so it needs `MINIFLUX_IMAGE` set and an **arm64** host (the published image is
     arm64-only). On amd64, or with no Docker at all, that local run is unavailable — say so in the
     PR rather than implying the gate ran, and lean on the post-deploy run against production.
-- Post-merge and post-`update.sh`, the same specs run against **`https://app.panfleto.win`** as the
+- Post-merge and post-`update.sh`, the same specs run against **`https://app.panfleto.com.mx`** as the
   live confirmation. That split is stated in every PR body — it is the rail's real shape, not a gap.
 
 ```
@@ -38,7 +38,7 @@ npm run test:e2e                                             # post-deploy prod 
 
 1. **The reader is Go, the landing is Next.js, and they are separate origins.** A spec that needs the
    landing page or the MCP endpoint targets `https://panfleto.win`; a spec for the reader targets
-   `https://app.panfleto.win`. Pass the origin explicitly in the spec rather than relying on
+   `https://app.panfleto.com.mx`. Pass the origin explicitly in the spec rather than relying on
    `baseURL` when a spec crosses that boundary.
 2. **Anything behind login is owed to the product owner** until a disposable test account exists.
    Miniflux session auth and the Auth0 SSO path can't be driven from an anonymous `request` fixture.

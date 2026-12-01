@@ -230,7 +230,7 @@ export async function POST(req: Request) {
                 <h1 style="color: #111;">Welcome to Panfleto! 🎉</h1>
                 <p>Hello there,</p>
                 <p>Thank you for signing up! Your account is ready, and we've pre-loaded some starter feeds to get you going.</p>
-                <p>You can check out your new feeds right away at: <a href="https://app.panfleto.win/feeds" style="color: #3b82f6; text-decoration: none; font-weight: bold;">app.panfleto.win/feeds</a></p>
+                <p>You can check out your new feeds right away at: <a href="https://app.panfleto.com.mx/feeds" style="color: #3b82f6; text-decoration: none; font-weight: bold;">app.panfleto.com.mx/feeds</a></p>
                 <br/>
                 <p>Panfleto is built differently. Here, you get to enjoy your reading <strong>100% free of ads, tracking, and manipulative algorithms</strong>. Just pure, chronological feeds.</p>
                 

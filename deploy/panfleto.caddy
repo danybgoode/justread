@@ -16,10 +16,27 @@ panfleto.win, www.panfleto.win {
 	}
 }
 
-# Miniflux itself.
-app.panfleto.win {
+# Miniflux itself. Its home is app.panfleto.com.mx since 2026-12-01 (BASE_URL in docker-compose.yml).
+app.panfleto.com.mx {
 	encode zstd gzip
 	reverse_proxy panfleto-miniflux:8080
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+	}
+}
+
+# The old reader host. People get a permanent redirect; machines keep working: API clients, Fever and Google Reader
+# apps, and the landing's MCP server send POSTs and tokens a redirect would drop, so those paths are still proxied.
+app.panfleto.win {
+	encode zstd gzip
+	@machines path /v1/* /fever/* /reader/* /healthcheck /icon/*
+	handle @machines {
+		reverse_proxy panfleto-miniflux:8080
+	}
+	handle {
+		redir https://app.panfleto.com.mx{uri} permanent
+	}
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options "nosniff"
