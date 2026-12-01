@@ -12,7 +12,7 @@ behind Caddy on one Oracle ARM VM, orchestrated with Docker Compose against Post
 
 **Repo layout** (monorepo):
 ```
-fluxonline/                  ← git remote is danybgoode/justread; the product is "panfleto"
+fluxonline/                  ← git remote is danybgoode/panfleto-reader (was justread until 2026-12-01)
 ├── panfleto-core/           ← the Miniflux fork — the reader itself (Go). A git SUBMODULE
 │                               (danybgoode/panfleto-core, branch `panfleto`); clone with
 │                               --recurse-submodules or the directory is empty

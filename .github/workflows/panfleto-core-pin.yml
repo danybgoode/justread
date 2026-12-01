@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   pin:
-    if: github.repository == 'danybgoode/justread'
+    if: github.repository == 'danybgoode/panfleto-reader'
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}

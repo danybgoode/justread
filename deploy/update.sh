@@ -78,7 +78,7 @@ landing_image=${landing_override:-$LANDING_REGISTRY_IMAGE:$landing_sha}
 echo "==> landing $landing_image${landing_override:+ (LANDING_IMAGE_PIN)}"
 if ! docker pull -q "$landing_image" >/dev/null; then
   echo "==> Could not pull $landing_image. Nothing has changed; the site is still serving." >&2
-  echo "    Build it: gh workflow run 'landing image' --repo danybgoode/justread --ref main" >&2
+  echo "    Build it: gh workflow run 'landing image' --repo danybgoode/panfleto-reader --ref main" >&2
   exit 1
 fi
 
