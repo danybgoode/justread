@@ -48,7 +48,14 @@ async function loadStarterFeeds(): Promise<SuggestedFeed[]> {
 
 // Subscribes the user (whoever `auth` authenticates as) to every starter feed, category by category.
 // A partial provision is still a provision (D2): the user keeps what worked and every outcome is returned.
+export type FeedChoice = { category: string; url: string };
+
 export async function provisionStarterFeeds(auth: AuthHeaders): Promise<FeedResult[]> {
+  return provisionFeeds(auth, await loadStarterFeeds());
+}
+
+// Subscribes the user to a given list (the sign-up picker's choice, or the starter list), category by category.
+export async function provisionFeeds(auth: AuthHeaders, feeds: FeedChoice[]): Promise<FeedResult[]> {
   const categoryMap: Record<string, number> = {};
   const results: FeedResult[] = [];
   const deadline = Date.now() + ONBOARDING_BUDGET_MS;
@@ -56,7 +63,7 @@ export async function provisionStarterFeeds(auth: AuthHeaders): Promise<FeedResu
   // a call we know is broken.
   const failedCategories = new Set<string>();
 
-  for (const feed of await loadStarterFeeds()) {
+  for (const feed of feeds) {
     if (Date.now() > deadline) {
       results.push({ url: feed.url, reason: "onboarding deadline reached" });
       continue;
@@ -168,9 +175,14 @@ export async function sendWelcomeEmail(email: string): Promise<void> {
 }
 
 // Everything a brand-new account gets, in order. Never throws: the account already exists by now.
-export async function welcomeNewReader(email: string, auth: AuthHeaders): Promise<void> {
+// `starter: false` when the reader will pick their own sources next (panfleto.com.mx's sign-up picker).
+export async function welcomeNewReader(
+  email: string,
+  auth: AuthHeaders,
+  { starter = true }: { starter?: boolean } = {},
+): Promise<void> {
   try {
-    const results = await provisionStarterFeeds(auth);
+    const results = starter ? await provisionStarterFeeds(auth) : [];
     console.log(
       `Onboarding finished: ${results.filter((r) => !r.reason).length}/${results.length} feeds added for ${email}`,
     );

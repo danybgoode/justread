@@ -93,7 +93,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }
 
-  const identity = parseIdentity(await req.json().catch(() => null));
+  const body = await req.json().catch(() => null);
+  const identity = parseIdentity(body);
+  // false when panfleto.com.mx will show the new reader its source picker instead of the fixed starter list.
+  const starter = (body as { starter?: unknown } | null)?.starter !== false;
   if (!identity) return NextResponse.json({ error: "bad_identity" }, { status: 400 });
 
   try {
@@ -103,7 +106,7 @@ export async function POST(req: Request) {
     if (result.created) {
       // The reader is waiting on a sign-in redirect, not on their starter feeds: provision in the
       // background (this is a long-lived Node server, so the promise outlives the response).
-      void welcomeNewReader(identity.email, { "X-Auth-Token": result.token });
+      void welcomeNewReader(identity.email, { "X-Auth-Token": result.token }, { starter });
     }
     console.log(`[accounts] ${result.created ? "created" : result.linked ? "linked" : "signed in"} user ${result.userId}`);
 

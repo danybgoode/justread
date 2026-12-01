@@ -80,3 +80,31 @@ export async function resolveAccount(identity: Identity, deps: AccountDeps): Pro
 
   return { ok: true, userId: user.id, username: user.username, token, created, linked };
 }
+
+// ── The sign-up picker's choice (/api/accounts/subscribe) ──────────────────────────────────────────────
+// What a new reader confirmed: feed URLs with the category to file them under. Bounded and validated here
+// so the background job only ever sees http(s) URLs and short titles.
+
+export const MAX_CHOSEN_FEEDS = 200;
+const TOKEN_PATTERN = /^[a-f0-9]{64}$/;
+
+export type Choice = { category: string; url: string };
+
+export function parseSubscribeRequest(body: unknown): { feeds: Choice[]; token: string } | null {
+  if (!body || typeof body !== "object") return null;
+  const { token, feeds } = body as Record<string, unknown>;
+  if (typeof token !== "string" || !TOKEN_PATTERN.test(token)) return null;
+  if (!Array.isArray(feeds) || feeds.length === 0 || feeds.length > MAX_CHOSEN_FEEDS) return null;
+  const seen = new Set<string>();
+  const out: Choice[] = [];
+  for (const item of feeds) {
+    if (!item || typeof item !== "object") return null;
+    const { url, category } = item as Record<string, unknown>;
+    if (typeof url !== "string" || url.length > 2048 || !/^https?:\/\/[^\s]+$/i.test(url)) return null;
+    const title = typeof category === "string" && category.trim() ? category.trim().slice(0, 80) : "Otros";
+    if (seen.has(url)) continue;
+    seen.add(url);
+    out.push({ category: title, url });
+  }
+  return { feeds: out, token };
+}
