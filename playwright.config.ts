@@ -20,10 +20,10 @@ import { defineConfig, devices } from '@playwright/test'
  *   PLAYWRIGHT_BASE_URL=http://localhost:8080 npm run test:e2e   # pre-merge gate
  *   npm run test:e2e                                             # post-deploy prod smoke
  *
- * The reader and the landing page are separate origins (app.panfleto.win vs panfleto.win); a spec
+ * The reader and the landing page are separate origins (app.panfleto.com.mx vs panfleto.win); a spec
  * that crosses that boundary names its origin explicitly rather than relying on baseURL.
  */
-const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? 'https://app.panfleto.win'
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? 'https://app.panfleto.com.mx'
 
 export default defineConfig({
   testDir: './e2e',

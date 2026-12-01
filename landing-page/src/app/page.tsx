@@ -39,7 +39,7 @@ export default function Home() {
       setMessage("Success! Redirecting you to panfleto...");
       
       setTimeout(() => {
-        window.location.href = "https://app.panfleto.win/feeds";
+        window.location.href = "https://app.panfleto.com.mx/feeds";
       }, 1000);
 
     } catch (err: any) {
@@ -76,7 +76,7 @@ export default function Home() {
               Create Account
             </h2>
             <a 
-              href="https://app.panfleto.win/oauth2/oidc/redirect" 
+              href="https://app.panfleto.com.mx/oauth2/oidc/redirect" 
               className="w-full mb-6 flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-gray-700 font-medium py-2.5 px-4 rounded-md border border-gray-300 shadow-sm transition-colors"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -138,7 +138,7 @@ export default function Home() {
               </button>
               
               <div className="text-center mt-4 text-sm text-gray-600">
-                Already have an account? <a href="https://app.panfleto.win" className="text-blue-600 hover:underline">Log in</a>
+                Already have an account? <a href="https://app.panfleto.com.mx" className="text-blue-600 hover:underline">Log in</a>
               </div>
             </form>
           </div>
@@ -265,8 +265,8 @@ export default function Home() {
               <h3 className="text-lg font-bold text-gray-800 mb-1">Get your MCP URL</h3>
               <p className="text-sm text-gray-500 mb-5">
                 Generate your API key at{" "}
-                <a href="https://app.panfleto.win/settings/api-keys" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-                  app.panfleto.win → Settings → API Keys
+                <a href="https://app.panfleto.com.mx/settings/api-keys" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                  app.panfleto.com.mx → Settings → API Keys
                 </a>
                 , then paste it below.
               </p>

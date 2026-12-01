@@ -7,7 +7,7 @@ import { expect, test } from '@playwright/test'
  * quietly dropped panfleto's branding. It runs against both rails:
  *
  *   PLAYWRIGHT_BASE_URL=http://localhost:8080 npm run test:e2e   # pre-merge, local stack
- *   npm run test:e2e                                             # post-deploy, app.panfleto.win
+ *   npm run test:e2e                                             # post-deploy, app.panfleto.com.mx
  *
  * What it cannot see: anything behind Miniflux session auth or Auth0 (/about's version string, the
  * reader, the MCP panel). Those steps are owed to the product owner by name in sprint-2.md.

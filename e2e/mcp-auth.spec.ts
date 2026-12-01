@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
  * MCP credential handling — anonymous, API-level, no real token anywhere in this file.
  *
  * panfleto's MCP server lives on the LANDING origin (panfleto.win), not the reader's
- * (app.panfleto.win), so every request here names its origin explicitly rather than using baseURL.
+ * (app.panfleto.com.mx), so every request here names its origin explicitly rather than using baseURL.
  *
  * What these assert is the property that makes rotation mean anything: an unauthenticated caller gets
  * nothing — not the tool list, not a hint about which credential form was wrong. Before

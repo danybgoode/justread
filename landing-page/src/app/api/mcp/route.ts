@@ -11,7 +11,7 @@ import {
   JSONRPC_UPSTREAM_UNAVAILABLE,
 } from "@/lib/mcp-auth";
 
-const MINIFLUX_URL = "https://app.panfleto.win/v1";
+const MINIFLUX_URL = "https://app.panfleto.com.mx/v1";
 
 /**
  * Authenticate the credential before doing anything with it.
@@ -777,7 +777,7 @@ export async function GET(req: NextRequest) {
         url: "https://panfleto.win/api/mcp?token=YOUR_PANFLETO_MCP_TOKEN",
         note: "Still fully supported, with no removal date - it is the form claude.ai custom connectors can use today. If both are sent, the header wins.",
       },
-      how_to_get_token: "Visit https://app.panfleto.win/integrations",
+      how_to_get_token: "Visit https://app.panfleto.com.mx/integrations",
       compatible_clients: ["Claude.ai", "Claude Code", "Cursor", "Continue", "any MCP-compatible client"],
     },
     tools: TOOLS.map((t) => ({ name: t.name, description: t.description })),

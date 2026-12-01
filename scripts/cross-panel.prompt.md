@@ -64,7 +64,7 @@ loop is this codebase's single largest token cost and is deliberately out of sco
    per-user API keys minted by `internal/ui/integration_show.go`. Never log, paste or commit one.
 5. **Done means deployed, not merged.** Merging to `main` changes nothing in production; a human
    runs `/opt/panfleto/deploy/update.sh` on the VM. A change is done when it is on `main`, the VM
-   has been updated, and the behaviour is confirmed against `https://app.panfleto.win`.
+   has been updated, and the behaviour is confirmed against `https://app.panfleto.com.mx`.
 
 ## Mandatory: attach a CHECKABLE claim
 Planning output is worthless if it's pure vibes. **End your critique with a "Checkable claim" line**: state

@@ -64,13 +64,13 @@ services:
       CREATE_ADMIN: "1"
       ADMIN_USERNAME: ${ADMIN_USERNAME:?}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?}
-      BASE_URL: https://app.panfleto.win
+      BASE_URL: https://app.panfleto.com.mx
       LISTEN_ADDR: "0.0.0.0:8080"
       POLLING_FREQUENCY: "60"
       BATCH_SIZE: "100"
       # First-party analytics in the reader (tally, ~/dobby/tally; panfleto-core #30). Coarse mode: no page titles,
       # ids masked, no query strings, so no reading history. Turn it off with ANALYTICS_SCRIPT_URL= in deploy/.env.
-      ANALYTICS_SCRIPT_URL: ${ANALYTICS_SCRIPT_URL-https://tally.goldenfrijoles.com/t.js}
+      ANALYTICS_SCRIPT_URL: ${ANALYTICS_SCRIPT_URL-https://tally.despachobonsai.com/t.js}
       ANALYTICS_SITE: ${ANALYTICS_SITE:-panfleto}
       # tally's members view of the reader (panfleto-core #31): GET /tally/{summary|members|log} with this bearer
       # key, called by tally over the edge network. Unset = the route does not exist.
