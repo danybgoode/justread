@@ -7,7 +7,7 @@
 **A minimalist, distraction-free RSS reader.**
 Zero algorithms. Zero ads. Zero distractions. Just your feeds, in the order they happened.
 
-[panfleto.win](https://panfleto.win) · [app.panfleto.win](https://app.panfleto.win)
+[panfleto.com.mx](https://panfleto.com.mx) · [app.panfleto.com.mx](https://app.panfleto.com.mx)
 
 </div>
 
@@ -22,9 +22,10 @@ VM, no monthly bill, no cold starts.
 
 | | |
 |---|---|
-| **Reader** | `app.panfleto.win` — Miniflux, built from `panfleto-core` |
-| **Landing & signup** | `panfleto.win` — Next.js 16, Auth0 SSO or email registration |
-| **MCP endpoint** | `panfleto.win/api/mcp?token=…` — feeds in Claude, Cursor, and friends |
+| **Newspaper & sign-in** | `panfleto.com.mx`: the editorial-panfleto app on Vercel (Portada, Lector, sign-up picker, `/conectar`) |
+| **Reader** | `app.panfleto.com.mx`: Miniflux, built from `panfleto-core` |
+| **APIs** (this repo's `landing-page`, API-only since 2026-12-01) | `/api/mcp` (public at `panfleto.com.mx/mcp`), `/api/accounts/{session,subscribe,mcp-key}` for panfleto.com.mx, legacy `/api/register` |
+| **Old hosts** | `panfleto.win` and `app.panfleto.win` 301 to the new ones; their API paths keep answering |
 
 ### What it does beyond stock Miniflux
 

@@ -149,7 +149,7 @@ services:
       edge:
         aliases: [panfleto-landing]
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/panflo.png"]
       interval: 30s
       timeout: 5s
       retries: 3
