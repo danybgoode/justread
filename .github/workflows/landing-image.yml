@@ -42,5 +42,5 @@ jobs:
           push: true
           tags: ghcr.io/danybgoode/panfleto-landing:${{ steps.tag.outputs.sha }}
           labels: |
-            org.opencontainers.image.source=https://github.com/danybgoode/justread
+            org.opencontainers.image.source=https://github.com/danybgoode/panfleto-reader
             org.opencontainers.image.revision=${{ steps.tag.outputs.sha }}
