@@ -78,3 +78,27 @@ test('an account already linked to another identity is never relinked', async ()
   assert.deepEqual(r, { ok: false, status: 409, error: 'linked_elsewhere' })
   assert.deepEqual(f.calls, [])
 })
+
+import { parseSubscribeRequest, MAX_CHOSEN_FEEDS } from './accounts.ts'
+
+const TOKEN = 'a'.repeat(64)
+
+test('subscribe: keeps http(s) feeds, defaults the category, drops duplicates', () => {
+  const got = parseSubscribeRequest({ token: TOKEN, feeds: [
+    { url: 'https://a.mx/rss', category: ' Política ' },
+    { url: 'https://a.mx/rss', category: 'Otra' },
+    { url: 'http://b.mx/feed' },
+  ] })
+  assert.deepEqual(got, { token: TOKEN, feeds: [
+    { url: 'https://a.mx/rss', category: 'Política' },
+    { url: 'http://b.mx/feed', category: 'Otros' },
+  ] })
+})
+
+test('subscribe: refuses a bad token, a non-http URL, an empty or oversized list', () => {
+  assert.equal(parseSubscribeRequest({ token: 'nope', feeds: [{ url: 'https://a.mx' }] }), null)
+  assert.equal(parseSubscribeRequest({ token: TOKEN, feeds: [{ url: 'javascript:alert(1)' }] }), null)
+  assert.equal(parseSubscribeRequest({ token: TOKEN, feeds: [] }), null)
+  const many = Array.from({ length: MAX_CHOSEN_FEEDS + 1 }, (_, i) => ({ url: `https://x.mx/${i}` }))
+  assert.equal(parseSubscribeRequest({ token: TOKEN, feeds: many }), null)
+})
